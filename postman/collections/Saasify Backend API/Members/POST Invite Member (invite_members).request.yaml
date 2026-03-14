@@ -1,0 +1,29 @@
+$kind: http-request
+name: POST Invite Member (invite_members)
+url: "{{baseUrl}}/organizations/{{organizationId}}/invite"
+method: POST
+headers:
+  Authorization: Bearer {{accessToken}}
+  X-Organization-Id: "{{organizationId}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "mradityaranaa@gmail.com",
+      "role": "member"
+    }
+scripts:
+  - type: beforeRequest
+    code: >-
+      let token = pm.collectionVariables.get('accessToken');
+
+      if (!token) console.log('Access token missing. Run Auth → Dev Token
+      first.');
+
+      let orgId = pm.collectionVariables.get('organizationId');
+
+      if (!orgId) console.log('Organization id missing. Run Organizations →
+      List/Create first.');
+    language: text/javascript
+order: 2000

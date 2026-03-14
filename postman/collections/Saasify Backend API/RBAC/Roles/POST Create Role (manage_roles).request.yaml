@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/roles"
+method: POST
+headers:
+  Authorization: Bearer {{accessToken}}
+  X-Organization-Id: "{{organizationId}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "custom_role",
+      "description": "Custom role"
+    }
+scripts:
+  - type: beforeRequest
+    code: >-
+      let token = pm.collectionVariables.get('accessToken');
+
+      if (!token) console.log('Access token missing. Run Auth → Dev Token
+      first.');
+
+      let orgId = pm.collectionVariables.get('organizationId');
+
+      if (!orgId) console.log('Organization id missing. Run Organizations →
+      List/Create first.');
+    language: text/javascript
+order: 1000

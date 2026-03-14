@@ -1,0 +1,9 @@
+$kind: collection
+name: Saasify Backend API
+description: Auto-generated collection for Saasify backend (Fastify + Supabase).
+variables:
+  baseUrl: http://localhost:3001/api/v1
+  accessToken: ""
+  organizationId: ""
+auth:
+  type: bearer

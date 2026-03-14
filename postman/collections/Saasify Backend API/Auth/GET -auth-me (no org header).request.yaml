@@ -1,0 +1,15 @@
+$kind: http-request
+name: GET /auth/me (no org header)
+url: "{{baseUrl}}/auth/me"
+method: GET
+headers:
+  Authorization: Bearer {{accessToken}}
+scripts:
+  - type: beforeRequest
+    code: |-
+      let token = pm.collectionVariables.get('accessToken');
+      if (!token) {
+        console.log('Access token missing. Run Auth → Dev Token first.');
+      }
+    language: text/javascript
+order: 2000

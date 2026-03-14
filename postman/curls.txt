@@ -1,0 +1,113 @@
+# Saasify Backend curl commands (sequential)
+
+# Variables expected:
+# - {{baseUrl}} = http://localhost:3001/api/v1
+# - {{accessToken}}
+# - {{organizationId}}
+
+## Health
+curl -s -X GET "{{baseUrl}}/health"
+
+## Auth: token
+curl -s -X POST "{{baseUrl}}/auth/dev/token" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"{{email}}","password":"{{password}}"}'
+
+## Auth: me (no org header)
+curl -s -X GET "{{baseUrl}}/auth/me" \
+  -H "Authorization: Bearer {{accessToken}}"
+
+## Organizations: create (no org header)
+curl -s -X POST "{{baseUrl}}/organizations" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Demo Organization",
+    "type": "school",
+    "displayPictureUrl": "https://cdn.example.com/orgs/demo.png"
+  }'
+
+## Organizations: list (no org header)
+curl -s -X GET "{{baseUrl}}/organizations" \
+  -H "Authorization: Bearer {{accessToken}}"
+
+## Organizations: get by id (requires org header)
+curl -s -X GET "{{baseUrl}}/organizations/{{organizationId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+## Context: debug context
+curl -s -X GET "{{baseUrl}}/context" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+## Members: list
+curl -s -X GET "{{baseUrl}}/organizations/{{organizationId}}/members" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+## Members: invite
+curl -s -X POST "{{baseUrl}}/organizations/{{organizationId}}/invite" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"invitee@example.com","role":"member"}'
+
+## RBAC: roles
+curl -s -X GET "{{baseUrl}}/roles" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+curl -s -X POST "{{baseUrl}}/roles" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"custom_role","description":"Custom role"}'
+
+curl -s -X GET "{{baseUrl}}/roles/{{roleId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+## RBAC: permissions
+curl -s -X GET "{{baseUrl}}/permissions" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+curl -s -X POST "{{baseUrl}}/permissions" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{"key":"custom_permission","description":"Custom permission"}'
+
+curl -s -X GET "{{baseUrl}}/permissions/{{permissionId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+## RBAC: role permissions
+curl -s -X POST "{{baseUrl}}/roles/{{roleId}}/permissions" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{"permissionId":"{{permissionId}}"}'
+
+curl -s -X GET "{{baseUrl}}/roles/{{roleId}}/permissions" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+## RBAC: membership role update
+curl -s -X PATCH "{{baseUrl}}/memberships/{{membershipId}}/role" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{"roleId":"{{roleId}}"}'
+
+## Students
+curl -s -X GET "{{baseUrl}}/students" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+curl -s -X POST "{{baseUrl}}/students" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{}'

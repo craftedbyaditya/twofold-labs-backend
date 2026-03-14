@@ -1,0 +1,14 @@
+# Use this workspace to collaborate
+workspace:
+  id: 6e1741c2-aad1-4d70-8d8a-2b070d09ac5a
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+cloudResources:
+  collections:
+    ../postman/collections/Saasify Backend API: 3b4fb4f4-8c09-4a12-9a06-7c2b3b1a6e41
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

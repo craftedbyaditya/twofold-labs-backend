@@ -1,0 +1,22 @@
+$kind: http-request
+name: POST Dev Token (stores accessToken)
+url: "{{baseUrl}}/auth/dev/token"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "adityaranaworks@gmail.com",
+      "password": "Test1234"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const response = pm.response.json();
+      if (response?.success && response?.data?.accessToken) {
+        pm.collectionVariables.set('accessToken', response.data.accessToken);
+      }
+    language: text/javascript
+order: 1000
