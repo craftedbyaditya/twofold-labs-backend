@@ -18,6 +18,20 @@ export function errorHandler(err: FastifyError | Error, _req: FastifyRequest, re
     return reply.status(err.statusCode).send(ApiResponse.error(err.message, err.code));
   }
 
+  if ('code' in err && (err as any).code === '23505') {
+    const details = (err as any).details ?? (err as any).message;
+    const message = String((err as any).message ?? 'Duplicate resource');
+    if (message.includes('students') || message.includes('students_org_')) {
+      return reply.status(HttpStatusCode.BAD_REQUEST).send(ApiResponse.error('Duplicate student detected', 'DUPLICATE_STUDENT', details));
+    }
+    if (message.includes('student_enrollments') || message.includes('student_enrollments_')) {
+      return reply
+        .status(HttpStatusCode.BAD_REQUEST)
+        .send(ApiResponse.error('Duplicate enrollment detected', 'DUPLICATE_ENROLLMENT', details));
+    }
+    return reply.status(HttpStatusCode.BAD_REQUEST).send(ApiResponse.error('Duplicate resource', 'DUPLICATE_RESOURCE', details));
+  }
+
   if ('statusCode' in err && typeof err.statusCode === 'number') {
     const fe = err as FastifyError;
     const status = fe.statusCode ?? HttpStatusCode.INTERNAL_SERVER_ERROR;

@@ -25,6 +25,8 @@ values
   ('view_modules', null),
   ('manage_students', null),
   ('view_students', null),
+  ('manage_student_enrollments', null),
+  ('view_student_enrollments', null),
   ('manage_attendance', null),
   ('view_attendance', null),
   ('manage_fees', null),
@@ -55,6 +57,8 @@ join public.permissions p on p.key in (
   'view_modules',
   'manage_students',
   'view_students',
+  'manage_student_enrollments',
+  'view_student_enrollments',
   'manage_attendance',
   'view_attendance',
   'manage_fees',
@@ -70,6 +74,7 @@ from public.roles r
 join public.permissions p on p.key in (
   'view_members',
   'view_students',
+  'view_student_enrollments',
   'view_attendance',
   'view_fees'
 )

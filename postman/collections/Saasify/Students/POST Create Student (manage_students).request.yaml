@@ -1,0 +1,31 @@
+$kind: http-request
+url: "{{baseUrl}}/students"
+method: POST
+headers:
+  Authorization: Bearer {{accessToken}}
+  X-Organization-Id: "{{organizationId}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "studentCode": "ADM-0001",
+      "firstName": "John",
+      "lastName": "Doe",
+      "email": "john.doe@example.com",
+      "phone": "+15551234567",
+      "dateOfBirth": "2005-01-15",
+      "gender": "male"
+    }
+scripts:
+  - type: beforeRequest
+    code: >-
+      let token = pm.collectionVariables.get('accessToken');
+
+      if (!token) console.log('Access token missing. Run Auth → Dev Token first.');
+
+      let orgId = pm.collectionVariables.get('organizationId');
+
+      if (!orgId) console.log('Organization id missing. Run Organizations → List/Create first.');
+    language: text/javascript
+order: 2000

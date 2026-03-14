@@ -110,4 +110,57 @@ curl -s -X POST "{{baseUrl}}/students" \
   -H "Authorization: Bearer {{accessToken}}" \
   -H "X-Organization-Id: {{organizationId}}" \
   -H "Content-Type: application/json" \
-  -d '{}'
+  -d '{
+    "studentCode": "ADM-0001",
+    "firstName": "John",
+    "lastName": "Doe",
+    "email": "john.doe@example.com",
+    "phone": "+15551234567",
+    "dateOfBirth": "2005-01-15",
+    "gender": "male"
+  }'
+
+curl -s -X GET "{{baseUrl}}/students/{{studentId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+curl -s -X PATCH "{{baseUrl}}/students/{{studentId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "phone": "+15557654321"
+  }'
+
+curl -s -X DELETE "{{baseUrl}}/students/{{studentId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+## Student Enrollments
+curl -s -X POST "{{baseUrl}}/student-enrollments" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "studentId": "{{studentId}}",
+    "classId": "{{classId}}",
+    "sectionId": "{{sectionId}}",
+    "academicYearId": "{{academicYearId}}",
+    "rollNumber": 12
+  }'
+
+curl -s -X GET "{{baseUrl}}/student-enrollments?academicYearId={{academicYearId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"
+
+curl -s -X PATCH "{{baseUrl}}/student-enrollments/{{enrollmentId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "rollNumber": 13
+  }'
+
+curl -s -X DELETE "{{baseUrl}}/student-enrollments/{{enrollmentId}}" \
+  -H "Authorization: Bearer {{accessToken}}" \
+  -H "X-Organization-Id: {{organizationId}}"

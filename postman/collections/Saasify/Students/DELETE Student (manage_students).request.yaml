@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/students/{{studentId}}"
+method: DELETE
+headers:
+  Authorization: Bearer {{accessToken}}
+  X-Organization-Id: "{{organizationId}}"
+scripts:
+  - type: beforeRequest
+    code: >-
+      let token = pm.collectionVariables.get('accessToken');
+
+      if (!token) console.log('Access token missing. Run Auth → Dev Token first.');
+
+      let orgId = pm.collectionVariables.get('organizationId');
+
+      if (!orgId) console.log('Organization id missing. Run Organizations → List/Create first.');
+
+      let studentId = pm.collectionVariables.get('studentId');
+
+      if (!studentId) console.log('studentId missing. Run Students → Create Student first.');
+    language: text/javascript
+order: 5000

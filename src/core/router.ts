@@ -5,6 +5,7 @@ import { authRoutes } from '../modules/auth/auth.routes.js';
 import { usersRoutes } from '../modules/users/users.routes.js';
 import { organizationsRoutes } from '../modules/organizations/organizations.routes.js';
 import { studentsRoutes } from '../modules/students/students.routes.js';
+import { studentEnrollmentsRoutes } from '../modules/studentEnrollments/studentEnrollments.routes.js';
 import { rbacRoutes } from '../modules/rbac/rbac.routes.js';
 import { createRequireAuth } from './middleware/auth.js';
 import { resolveOrganizationContext } from './middleware/resolveOrganizationContext.js';
@@ -18,6 +19,7 @@ export async function registerRoutes(app: FastifyInstance) {
       await api.register(usersRoutes, { prefix: '/users' });
       await api.register(organizationsRoutes, { prefix: '/organizations' });
       await api.register(studentsRoutes, { prefix: '/students' });
+      await api.register(studentEnrollmentsRoutes, { prefix: '/student-enrollments' });
       await api.register(rbacRoutes);
 
       const requireAuth = createRequireAuth(app);

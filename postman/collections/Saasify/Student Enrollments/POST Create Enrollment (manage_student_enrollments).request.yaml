@@ -1,0 +1,47 @@
+$kind: http-request
+url: "{{baseUrl}}/student-enrollments"
+method: POST
+headers:
+  Authorization: Bearer {{accessToken}}
+  X-Organization-Id: "{{organizationId}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "studentId": "{{studentId}}",
+      "classId": "{{classId}}",
+      "sectionId": "{{sectionId}}",
+      "academicYearId": "{{academicYearId}}",
+      "rollNumber": 12
+    }
+scripts:
+  - type: beforeRequest
+    code: |-
+      let token = pm.collectionVariables.get('accessToken');
+      if (!token) console.log('Access token missing. Run Auth → Dev Token first.');
+
+      let orgId = pm.collectionVariables.get('organizationId');
+      if (!orgId) console.log('Organization id missing. Run Organizations → List/Create first.');
+
+      let studentId = pm.collectionVariables.get('studentId');
+      if (!studentId) console.log('studentId missing. Run Students → Create first.');
+
+      let academicYearId = pm.collectionVariables.get('academicYearId');
+      if (!academicYearId) console.log('academicYearId missing. Create an academic year in DB and set the collection variable.');
+
+      let classId = pm.collectionVariables.get('classId');
+      if (!classId) console.log('classId missing. Create a class in DB and set the collection variable.');
+
+      let sectionId = pm.collectionVariables.get('sectionId');
+      if (!sectionId) console.log('sectionId missing. Create a section in DB and set the collection variable.');
+    language: text/javascript
+  - type: afterResponse
+    code: >-
+      const response = pm.response.json();
+
+      if (response?.success && response?.data?.id) {
+        pm.collectionVariables.set('enrollmentId', response.data.id);
+      }
+    language: text/javascript
+order: 2000

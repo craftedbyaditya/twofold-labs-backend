@@ -1,0 +1,29 @@
+$kind: http-request
+url: "{{baseUrl}}/students/{{studentId}}"
+method: PATCH
+headers:
+  Authorization: Bearer {{accessToken}}
+  X-Organization-Id: "{{organizationId}}"
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "phone": "+15557654321"
+    }
+scripts:
+  - type: beforeRequest
+    code: >-
+      let token = pm.collectionVariables.get('accessToken');
+
+      if (!token) console.log('Access token missing. Run Auth → Dev Token first.');
+
+      let orgId = pm.collectionVariables.get('organizationId');
+
+      if (!orgId) console.log('Organization id missing. Run Organizations → List/Create first.');
+
+      let studentId = pm.collectionVariables.get('studentId');
+
+      if (!studentId) console.log('studentId missing. Run Students → Create Student first.');
+    language: text/javascript
+order: 4000
